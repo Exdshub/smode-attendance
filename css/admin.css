@@ -1,0 +1,399 @@
+/* ============================================
+   ADMIN PANEL STYLESHEET
+   ============================================ */
+
+/* ============================================
+   ADMIN PAGE LAYOUT
+   ============================================ */
+
+.admin-page {
+    background: linear-gradient(135deg, var(--dark-black) 0%, var(--dark-gray) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-navbar {
+    background: linear-gradient(90deg, rgba(10, 14, 39, 0.98) 0%, rgba(26, 32, 52, 0.98) 100%);
+    border-bottom: 3px solid var(--accent-red);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 8px 32px rgba(255, 0, 110, 0.15);
+}
+
+.admin-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.admin-nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--accent-red);
+    text-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
+}
+
+.admin-icon {
+    font-size: 1.8rem;
+    animation: rotate 3s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.main-content {
+    flex: 1;
+    padding: 2.5rem 0;
+}
+
+/* ============================================
+   DASHBOARD HEADER
+   ============================================ */
+
+.dashboard-header {
+    margin-bottom: 3rem;
+}
+
+.header-card {
+    background: linear-gradient(135deg, var(--dark-gray) 0%, var(--medium-gray) 100%);
+    border: 2px solid var(--accent-red);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 40px rgba(255, 0, 110, 0.1);
+}
+
+.header-card h1 {
+    font-size: 2.5rem;
+    color: var(--accent-red);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(255, 0, 110, 0.3);
+}
+
+.header-card .header-subtitle {
+    color: var(--light-gray);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/* ============================================
+   STATS GRID
+   ============================================ */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, var(--dark-gray) 0%, var(--medium-gray) 100%);
+    border: 2px solid rgba(255, 0, 110, 0.3);
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.stat-card:hover {
+    border-color: var(--accent-red);
+    box-shadow: 0 0 30px rgba(255, 0, 110, 0.3);
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    background: rgba(255, 0, 110, 0.1);
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-label {
+    color: var(--light-gray);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent-red);
+}
+
+/* ============================================
+   SECTIONS
+   ============================================ */
+
+.users-section,
+.history-section {
+    margin-bottom: 3rem;
+}
+
+.users-section .section-header h2,
+.history-section .section-header h2 {
+    color: var(--accent-red);
+    text-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+}
+
+/* ============================================
+   CONTROLS
+   ============================================ */
+
+.users-controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.btn-secondary {
+    white-space: nowrap;
+}
+
+/* ============================================
+   ADMIN TABLE SPECIFIC STYLES
+   ============================================ */
+
+.admin-table thead {
+    background: linear-gradient(90deg, rgba(255, 0, 110, 0.3) 0%, rgba(230, 57, 70, 0.2) 100%);
+    border-bottom: 3px solid var(--accent-red);
+}
+
+.admin-table th {
+    color: var(--accent-red);
+}
+
+.admin-table tbody tr:hover {
+    background: rgba(255, 0, 110, 0.1);
+    box-shadow: inset 0 0 20px rgba(255, 0, 110, 0.1);
+}
+
+.admin-table td {
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-remove {
+    background: #ef4444;
+    color: white;
+    border: 1px solid #dc2626;
+}
+
+.btn-remove:hover {
+    background: #dc2626;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-copy {
+    background: var(--accent-red);
+    color: white;
+    border: 1px solid var(--primary-red);
+}
+
+.btn-copy:hover {
+    background: var(--primary-red);
+    box-shadow: 0 0 15px rgba(230, 57, 70, 0.4);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   RESPONSIVE ADMIN LAYOUT
+   ============================================ */
+
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-container {
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-logo {
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+
+    .header-card {
+        padding: 1.5rem;
+    }
+
+    .header-card h1 {
+        font-size: 1.8rem;
+    }
+
+    .header-card .header-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .stat-card {
+        padding: 1rem;
+    }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2rem;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .users-controls {
+        flex-direction: column;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .btn-secondary {
+        width: 100%;
+    }
+
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .action-button {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .action-btn {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.7rem;
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-container {
+        padding: 0 10px;
+    }
+
+    .header-card {
+        padding: 1rem;
+    }
+
+    .header-card h1 {
+        font-size: 1.4rem;
+    }
+
+    .header-card .header-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .stat-card {
+        gap: 1rem;
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    .stat-value {
+        font-size: 1.2rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .admin-table {
+        font-size: 0.7rem;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    .action-btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.65rem;
+    }
+
+    .users-controls {
+        gap: 0.5rem;
+    }
+}

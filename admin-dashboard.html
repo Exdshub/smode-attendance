@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN DASHBOARD | SMODE Attendance</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-page">
+    <!-- Admin Navigation -->
+    <nav class="admin-navbar">
+        <div class="admin-container">
+            <div class="admin-nav-content">
+                <div class="admin-logo">
+                    <span class="admin-icon">⚙️</span>
+                    <span>ADMIN DASHBOARD</span>
+                </div>
+                <button id="logoutBtn" class="btn btn-danger">
+                    <span class="btn-icon">🚪</span> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Container -->
+    <div class="admin-container main-content">
+        <!-- Dashboard Header -->
+        <section class="dashboard-header">
+            <div class="header-card">
+                <h1>Welcome, Administrator</h1>
+                <p class="header-subtitle">Monitor and manage active players</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <p class="stat-label">Active Players</p>
+                        <p class="stat-value" id="activeCount">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-info">
+                        <p class="stat-label">Last Update</p>
+                        <p class="stat-value" id="lastUpdate">Just now</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-info">
+                        <p class="stat-label">Total Sessions</p>
+                        <p class="stat-value" id="totalSessions">0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Active Users Management Section -->
+        <section class="users-section">
+            <div class="section-header">
+                <h2>🎮 ACTIVE USERS</h2>
+                <p class="section-subtitle">Manage players currently logged in</p>
+            </div>
+
+            <div class="users-controls">
+                <input 
+                    type="text" 
+                    id="searchUsers" 
+                    class="search-input" 
+                    placeholder="Search by IGN, Streamer Mode, or Reason..."
+                >
+                <button id="refreshBtn" class="btn btn-secondary">
+                    <span>🔄</span> Refresh
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>IGN</th>
+                            <th>Streamer Mode</th>
+                            <th>Reason</th>
+                            <th>Facebook</th>
+                            <th>Logged In</th>
+                            <th>Session Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUsersBody">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+                <div id="adminEmptyState" class="empty-state">
+                    <p>No active players to display</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Session History Section -->
+        <section class="history-section">
+            <div class="section-header">
+                <h2>📋 SESSION HISTORY</h2>
+                <p class="section-subtitle">All logged sessions (last 50)</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>IGN</th>
+                            <th>Streamer Mode</th>
+                            <th>Reason</th>
+                            <th>Login Time</th>
+                            <th>Logout Time</th>
+                            <th>Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+                <div id="historyEmptyState" class="empty-state">
+                    <p>No session history available</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Confirm Action</h2>
+            <p id="confirmMessage"></p>
+            <div class="modal-actions">
+                <button id="confirmYes" class="btn btn-danger">Confirm</button>
+                <button id="confirmNo" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 SMODE Attendance System | Admin Panel</p>
+    </footer>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

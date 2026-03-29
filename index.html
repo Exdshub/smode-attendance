@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMODE ATTENDANCE | Esports Gaming Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">SMODE ATTENDANCE</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link">Home</a></li>
+                    <li><a href="#admin-login" class="nav-link">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Login Section -->
+        <section class="login-section">
+            <div class="login-card">
+                <div class="card-header">
+                    <h1>PLAYER LOGIN</h1>
+                    <p class="subtitle">Join the live attendance</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="ign" class="form-label">
+                            <span class="label-icon">👤</span> In-Game Name (IGN)
+                        </label>
+                        <input 
+                            type="text" 
+                            id="ign" 
+                            name="ign" 
+                            class="form-input" 
+                            placeholder="Enter your gaming nickname"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="streamerMode" class="form-label">
+                            <span class="label-icon">🎮</span> Streamer Mode
+                        </label>
+                        <input 
+                            type="text" 
+                            id="streamerMode" 
+                            name="streamerMode" 
+                            class="form-input" 
+                            placeholder="e.g., [il7laF0ek3n"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason" class="form-label">
+                            <span class="label-icon">💬</span> Reason
+                        </label>
+                        <select id="reason" name="reason" class="form-input" required>
+                            <option value="">Select Reason</option>
+                            <option value="Scrim">Scrim</option>
+                            <option value="Trashtalk">Trashtalk</option>
+                            <option value="Casual">Casual</option>
+                            <option value="Competitive">Competitive</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fbLink" class="form-label">
+                            <span class="label-icon">f</span> Facebook Profile Link
+                        </label>
+                        <input 
+                            type="text" 
+                            id="fbLink" 
+                            name="fbLink" 
+                            class="form-input" 
+                            placeholder="https://facebook.com/yourprofile"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span class="btn-icon">🔓</span>
+                        <span class="btn-text">LOGIN SMODE</span>
+                    </button>
+                </form>
+
+                <div id="successMessage" class="message message-success hidden">
+                    <span class="message-icon">✓</span>
+                    <span class="message-text">Successfully logged into Smode!</span>
+                </div>
+
+                <div id="errorMessage" class="message message-error hidden">
+                    <span class="message-icon">✗</span>
+                    <span class="message-text"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Attendance List Section -->
+        <section class="attendance-section">
+            <div class="section-header">
+                <h2>📊 ATTENDANCE</h2>
+                <p class="section-subtitle">Real-time Active Players</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="attendanceTable" class="attendance-table">
+                    <thead>
+                        <tr>
+                            <th>IGN</th>
+                            <th>Streamer Mode</th>
+                            <th>Reason</th>
+                            <th>Facebook Profile</th>
+                            <th>Time Logged</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceBody">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+                <div id="emptyState" class="empty-state">
+                    <p>No active players at the moment</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <h2>ADMIN LOGIN</h2>
+            <form id="adminLoginForm" class="admin-login-form">
+                <div class="form-group">
+                    <input type="text" id="adminUsername" name="username" class="form-input" placeholder="Admin Username" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="adminPassword" name="password" class="form-input" placeholder="Admin Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login as Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 STREAMER MODE Attendance System | Esports Gaming Platform</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
